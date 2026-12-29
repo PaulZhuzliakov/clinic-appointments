@@ -1,0 +1,13 @@
+postgres:
+  image: postgres:16
+  password: admin
+
+prometheus:
+  image: prom/prometheus:v3.15.1
+  # через этот порт prometheus открывается из браузера
+  nodePort: 30900
+
+grafana:
+  image: grafana/grafana:13.2.4
+  # через этот порт дашборд открывается из браузера
+  nodePort: 30300

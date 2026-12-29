@@ -1,0 +1,11 @@
+appname: directory
+
+image:
+  repository: clinic/directory
+
+port: 8081
+nodePort: 30081
+
+env:
+  DB_URL: jdbc:postgresql://postgres:5432/clinic
+  DB_PASSWORD: directory

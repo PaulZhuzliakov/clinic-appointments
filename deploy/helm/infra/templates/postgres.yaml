@@ -1,0 +1,58 @@
+# скрипт выполняется один раз при первом старте базы
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+data:
+  init.sql: |-
+    -- одна база и три схемы: у каждого сервиса своя схема и свой пользователь
+    create database clinic;
+
+    create user directory    with password 'directory';
+    create user appointments with password 'appointments';
+    create user billing      with password 'billing';
+
+    \connect clinic
+    create schema directory    authorization directory;
+    create schema appointments authorization appointments;
+    create schema billing      authorization billing;
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+spec:
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: {{ .Values.postgres.image }}
+          # данные базы живут внутри pod'а: pod пересоздан - база чистая
+          env:
+            - name: POSTGRES_PASSWORD
+              value: {{ .Values.postgres.password | quote }}
+          ports:
+            - containerPort: 5432
+          volumeMounts:
+            - name: init
+              mountPath: /docker-entrypoint-initdb.d
+      volumes:
+        - name: init
+          configMap:
+            name: postgres-init
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+spec:
+  selector:
+    app: postgres
+  ports:
+    - port: 5432

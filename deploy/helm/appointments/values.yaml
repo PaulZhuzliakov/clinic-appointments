@@ -1,0 +1,18 @@
+appname: appointments
+# два pod'а за одним service: запросы между ними делит kubernetes
+replicas: 2
+
+image:
+  repository: clinic/appointments
+
+port: 8082
+nodePort: 30082
+
+env:
+  DB_URL: jdbc:postgresql://postgres:5432/clinic
+  DB_PASSWORD: appointments
+  DIRECTORY_URL: http://directory:8081
+  BILLING_URL: http://billing:8083
+  # раскомментить, чтобы pod собрался с ZGC (вернуть G1 - закомментить обратно);
+  # сравнение сборщиков - в docs/profiling/README.md
+  # JDK_JAVA_OPTIONS: -XX:+UseZGC

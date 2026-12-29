@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.appname }}
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.appname }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.appname }}
+      annotations:
+        # по этой аннотации prometheus находит pod и забирает у него метрики
+        prometheus.io/scrape: "true"
+    spec:
+      containers:
+        - name: {{ .Values.appname }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          # порт pod'а: по нему обращаются сервис, пробы и prometheus
+          ports:
+            - containerPort: {{ .Values.port }}
+          env:
+            {{- range $name, $value := .Values.env }}
+            - name: {{ $name }}
+              value: "{{ $value }}"
+            {{- end }}
+          # kubernetes сам ходит по этим адресам: не готов - не шлёт запросы, завис - перезапускает
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: {{ .Values.port }}
+            initialDelaySeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: {{ .Values.port }}
+            initialDelaySeconds: 20
+          resources:
+            limits:
+              # не ниже 2Gi: при меньшем лимите jvm не считает pod серверной машиной и ставит SerialGC
+              memory: 2Gi

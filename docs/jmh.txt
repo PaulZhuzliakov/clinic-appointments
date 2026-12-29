@@ -1,0 +1,108 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.3, OpenJDK 64-Bit Server VM, 21.0.3+10-LTS
+# VM invoker: /home/paul/.sdkman/candidates/java/21.0.3-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 2 s each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 4 threads, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: benchmarks.CacheBenchmark.concurrentHashMapGet
+
+# Run progress: 0.00% complete, ETA 00:00:48
+# Fork: 1 of 1
+# Warmup Iteration   1: 1073.067 ops/us
+# Warmup Iteration   2: 1089.452 ops/us
+# Warmup Iteration   3: 1072.365 ops/us
+Iteration   1: 1028.557 ops/us
+Iteration   2: 1066.790 ops/us
+Iteration   3: 1040.260 ops/us
+Iteration   4: 1060.310 ops/us
+Iteration   5: 1071.442 ops/us
+
+
+Result "benchmarks.CacheBenchmark.concurrentHashMapGet":
+  1053.472 ±(99.9%) 70.540 ops/us [Average]
+  (min, avg, max) = (1028.557, 1053.472, 1071.442), stdev = 18.319
+  CI (99.9%): [982.932, 1124.012] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.3, OpenJDK 64-Bit Server VM, 21.0.3+10-LTS
+# VM invoker: /home/paul/.sdkman/candidates/java/21.0.3-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 2 s each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 4 threads, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: benchmarks.CacheBenchmark.hashMapGet
+
+# Run progress: 33.33% complete, ETA 00:00:32
+# Fork: 1 of 1
+# Warmup Iteration   1: 1074.699 ops/us
+# Warmup Iteration   2: 1100.398 ops/us
+# Warmup Iteration   3: 1166.392 ops/us
+Iteration   1: 1175.943 ops/us
+Iteration   2: 1148.207 ops/us
+Iteration   3: 1167.059 ops/us
+Iteration   4: 1160.781 ops/us
+Iteration   5: 1162.214 ops/us
+
+
+Result "benchmarks.CacheBenchmark.hashMapGet":
+  1162.841 ±(99.9%) 38.901 ops/us [Average]
+  (min, avg, max) = (1148.207, 1162.841, 1175.943), stdev = 10.103
+  CI (99.9%): [1123.940, 1201.742] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.3, OpenJDK 64-Bit Server VM, 21.0.3+10-LTS
+# VM invoker: /home/paul/.sdkman/candidates/java/21.0.3-librca/bin/java
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 2 s each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 4 threads, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: benchmarks.CacheBenchmark.synchronizedMapGet
+
+# Run progress: 66.67% complete, ETA 00:00:16
+# Fork: 1 of 1
+# Warmup Iteration   1: 11.787 ops/us
+# Warmup Iteration   2: 12.060 ops/us
+# Warmup Iteration   3: 14.019 ops/us
+Iteration   1: 13.153 ops/us
+Iteration   2: 14.119 ops/us
+Iteration   3: 14.116 ops/us
+Iteration   4: 14.431 ops/us
+Iteration   5: 13.998 ops/us
+
+
+Result "benchmarks.CacheBenchmark.synchronizedMapGet":
+  13.963 ±(99.9%) 1.850 ops/us [Average]
+  (min, avg, max) = (13.153, 13.963, 14.431), stdev = 0.480
+  CI (99.9%): [12.113, 15.813] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:49
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                             Mode  Cnt     Score    Error   Units
+CacheBenchmark.concurrentHashMapGet  thrpt    5  1053.472 ± 70.540  ops/us
+CacheBenchmark.hashMapGet            thrpt    5  1162.841 ± 38.901  ops/us
+CacheBenchmark.synchronizedMapGet    thrpt    5    13.963 ±  1.850  ops/us

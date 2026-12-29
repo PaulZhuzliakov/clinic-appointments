@@ -1,0 +1,22 @@
+target/
+.idea/
+*.iml
+
+# вспомогательный pom от maven-shade-plugin
+dependency-reduced-pom.xml
+
+# результаты прогонов и записи профилировщика: переснимаются командами из README
+load-tests/results/
+docs/profiling/*.jfr
+docs/profiling/*.hprof
+docs/profiling/threads.txt
+
+# сырой профиль процессора: свёрнутые стеки, переснимается командой из docs/profiling/README.md
+docs/profiling/cpu.txt
+
+# журнал jmeter и индексы Memory Analyzer: пересоздаются при запуске
+jmeter.log
+docs/profiling/heap.index
+docs/profiling/heap.*.index
+docs/profiling/heap.threads
+docs/profiling/workspace/

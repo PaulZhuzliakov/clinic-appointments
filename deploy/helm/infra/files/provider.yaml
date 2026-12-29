@@ -1,0 +1,7 @@
+# дашборды подхватываются из этой папки при старте grafana
+apiVersion: 1
+providers:
+  - name: clinic
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards
